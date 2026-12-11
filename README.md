@@ -4,6 +4,8 @@ A sales assistant that turns calibration history into customer priorities, forec
 
 **First place at Hack The Lab by Perschmann Calibration.** Built by a team of four, with a Next.js workspace, Python analytics and an AI assistant that can operate the interface.
 
+[Dashboard screenshots](#screenshots) · [Architecture](#architecture) · [Run with synthetic data](#run-locally)
+
 ## What it does
 
 - **Dashboard:** explore four opportunity groups, filter the cohort and review a ranked customer shortlist.
@@ -108,6 +110,15 @@ The public repository uses explicitly synthetic demo data. The private source da
 For the AI assistant, set `OPENROUTER_API_KEY` and `LLM_MODEL` in the ignored root `.env`. `RESONING_LVL=low` controls the configured model's reasoning effort. For streaming voice, also set `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`; LiveKit Cloud inference access is required. Hold Space to speak and release to send, or tap the orb. Pulse speaks a brief acknowledgement and final summary, while details stay in chat.
 
 ## Architecture
+
+```mermaid
+flowchart TD
+  History["Calibration history"] --> Analytics["Offline segmentation and forecasting"]
+  Analytics --> Snapshots["Prepared account and forecast snapshots"]
+  Snapshots --> API["FastAPI and Pulse tools"]
+  API <--> Workspace["Next.js sales workspace"]
+  Voice["LiveKit voice session"] <--> API
+```
 
 - **Frontend:** Next.js, TypeScript, assistant-ui, ECharts, Zustand and Motion; selected React Bits components.
 - **Backend:** FastAPI, LangChain/LangGraph, OpenRouter and SQLite conversation checkpointing.
